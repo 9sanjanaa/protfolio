@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanjana - Portfolio</title>
+
+  <style>
+    * { margin: 0; 
+        padding: 0; 
+        box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #faf8ff;
+      color: #3b3350;
+      line-height: 1.7;
+    }
+
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 8%;
+      background-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 20px rgba(109, 40, 217, 0.15);
+    }
+
+    .logo { font-size: 26px; font-weight: 800; color: #4c1d95; text-decoration: none; }
+    .logo span { color: #a855f7; }
+
+    nav a {
+      color: #4c1d95; text-decoration: none; font-weight: 500;
+      margin-left: 8px; padding: 8px 18px; border-radius: 50px; transition: 0.3s;
+    }
+    nav a:hover { background-color: #7c3aed; color: white; }
+
+    .hero {
+      position: relative; overflow: hidden; min-height: 100vh;
+      padding: 130px 8% 80px 8%;
+      display: flex; align-items: center; justify-content: space-between; gap: 50px;
+      background: linear-gradient(135deg, #3b0f7a 0%, #6d28d9 50%, #c084fc 100%);
+      color: white;
+    }
+    .hero::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08); top: -120px; right: -100px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07); bottom: -90px; left: -70px;
+    }
+
+    .hero-text, .hero-image { position: relative; z-index: 1; flex: 1; }
+
+    .badge {
+      display: inline-block; background-color: rgba(255, 255, 255, 0.18);
+      padding: 6px 18px; border-radius: 50px; font-size: 14px; font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 { font-size: 76px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+    .hero h3 { font-size: 20px; font-weight: 500; color: #f3e8ff; margin-bottom: 20px; }
+    .intro { max-width: 520px; color: #ede9fe; margin-bottom: 32px; }
+
+    .buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 34px; border-radius: 50px; text-decoration: none;
+      font-weight: 600; transition: 0.3s;
+    }
+    .btn-white { background-color: white; color: #6d28d9; }
+    .btn-white:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
+    .btn-outline { border: 2px solid white; color: white; }
+    .btn-outline:hover { background-color: white; color: #6d28d9; transform: translateY(-4px); }
+
+    .hero-image { display: flex; justify-content: center; }
+
+    .circle {
+      width: 300px; height: 300px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.1));
+      border: 6px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 0 22px rgba(255, 255, 255, 0.1), 0 0 0 46px rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 130px; font-weight: 800;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-18px); }
+      100% { transform: translateY(0); }
+    }
+
+    .section { padding: 95px 8%; scroll-margin-top: 70px; }
+
+    .title {
+      text-align: center; font-size: 40px; font-weight: 700;
+      color: #4c1d95; margin-bottom: 55px;
+    }
+    .title::after {
+      content: ""; display: block; width: 80px; height: 5px;
+      margin: 12px auto 0 auto; border-radius: 10px;
+      background: linear-gradient(90deg, #7c3aed, #c084fc);
+    }
+
+    .about-grid { max-width: 1000px; margin: 0 auto; display: flex; gap: 40px; align-items: flex-start; }
+    .about-text { flex: 1.5; }
+    .about-text p { margin-bottom: 16px; }
+    .about-text strong { color: #6d28d9; }
+
+    .info-card {
+      flex: 1; background-color: white; padding: 32px; border-radius: 22px;
+      border-top: 6px solid #7c3aed; box-shadow: 0 12px 35px rgba(109, 40, 217, 0.15);
+    }
+    .info-card h3 { color: #4c1d95; margin-bottom: 14px; }
+    .info-card ul { list-style: none; }
+    .info-card li { padding: 10px 0; border-bottom: 1px solid #ede9fe; }
+    .info-card li:last-child { border-bottom: none; }
+    .info-card b { color: #6d28d9; }
+
+    .skills-section { background-color: #f3ecff; }
+    .skills { max-width: 1000px; margin: 0 auto; display: flex; gap: 30px; flex-wrap: wrap; }
+    .skill-card {
+      flex: 1; min-width: 220px; background-color: white; text-align: center;
+      padding: 42px 26px; border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(109, 40, 217, 0.12); transition: 0.3s;
+    }
+    .skill-card:hover { transform: translateY(-12px); box-shadow: 0 20px 45px rgba(109, 40, 217, 0.28); }
+
+    .icon {
+      font-size: 24px; font-weight: 700; color: #6d28d9;
+      width: 84px; height: 84px; line-height: 84px;
+      margin: 0 auto 18px auto; border-radius: 24px;
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+    }
+    .skill-card h3 { color: #4c1d95; margin-bottom: 8px; }
+
+    .contact-text { text-align: center; margin-top: -28px; margin-bottom: 42px; }
+    .contact-boxes { max-width: 1000px; margin: 0 auto; display: flex; gap: 30px; flex-wrap: wrap; }
+    .contact-box {
+      flex: 1; min-width: 220px; text-align: center; padding: 38px 20px;
+      border-radius: 22px; color: white;
+      background: linear-gradient(135deg, #5b21b6, #a855f7);
+      box-shadow: 0 12px 35px rgba(109, 40, 217, 0.28); transition: 0.3s;
+    }
+    .contact-box:hover { transform: translateY(-8px); }
+    .contact-box .icon { color: white; background: rgba(255, 255, 255, 0.2); }
+    .contact-box h3 { margin-bottom: 4px; }
+
+    footer { background-color: #2e1065; color: #e9d5ff; text-align: center; padding: 24px; }
+
+    @media (max-width: 800px) {
+      header { flex-direction: column; gap: 6px; padding: 12px 5%; }
+      nav a { padding: 6px 10px; font-size: 14px; }
+      .hero { flex-direction: column-reverse; text-align: center; padding-top: 160px; }
+      .hero h1 { font-size: 54px; }
+      .intro { margin-left: auto; margin-right: auto; }
+      .buttons { justify-content: center; }
+      .circle { width: 180px; height: 180px; font-size: 80px; }
+      .about-grid { flex-direction: column; }
+      .section { scroll-margin-top: 100px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#home" class="logo">Sanjana<span>.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <span class="badge">Welcome to my portfolio</span>
+      <h1>Hi, I'm Sanjana</h1>
+      <h3>B.Tech 1st Year Student | Information Technology</h3>
+      <p class="intro">
+        I study at NRI University and I love learning how websites and programs
+        are made. I am at the start of my IT journey and excited to grow every day.
+      </p>
+      <div class="buttons">
+        <a href="#about" class="btn btn-white">About Me</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="circle">S</div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2 class="title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am <strong>Sanjana</strong>, a first-year B.Tech student at
+          <strong>NRI University</strong>, studying in the
+          <strong>Information Technology (IT)</strong> domain.</p>
+        <p>As a first-year student, I am building my basics in programming and
+          problem solving. I enjoy learning new things and practising by making
+          small projects. This portfolio website is one of them.</p>
+        <p>My goal is to learn something new every day, improve my coding skills
+          and build bigger and better projects in the future.</p>
+      </div>
+      <div class="info-card">
+        <h3>Quick Facts</h3>
+        <ul>
+          <li><b>Name:</b> Sanjana</li>
+          <li><b>Course:</b> B.Tech (1st Year)</li>
+          <li><b>Domain:</b> Information Technology</li>
+          <li><b>University:</b> NRI University</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section skills-section">
+    <h2 class="title">My Coding Skills</h2>
+    <div class="skills">
+      <div class="skill-card">
+        <div class="icon">&lt;/&gt;</div>
+        <h3>HTML</h3>
+        <p>Creating the structure and content of web pages.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">{ }</div>
+        <h3>CSS</h3>
+        <p>Styling pages with colours, layouts and designs.</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">&gt;_</div>
+        <h3>Python</h3>
+        <p>Learning programming basics and problem solving.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 class="title">Contact Me</h2>
+    <p class="contact-text">I would love to hear from you. Feel free to reach out!</p>
+    <div class="contact-boxes">
+      <div class="contact-box">
+        <div class="icon">@</div>
+        <h3>Email</h3>
+        <p>sanjana@email.com</p>
+      </div>
+      <div class="contact-box">
+        <div class="icon">NRI</div>
+        <h3>University</h3>
+        <p>NRI University</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Sanjana. Made with HTML &amp; CSS.</p>
+  </footer>
+
+</body>
+</html>
